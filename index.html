@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pajareo Oracular</title>
+<meta name="theme-color" content="#090406">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pajareo Oracular">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090406;--wine:#3a0a16;--blood:#7d1228;--gold:#b89a5e;--gold2:#7e6a40;--bone:#eadfcd;--mu:#9b8b86;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;padding:calc(22px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));color:var(--bone);
+font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;
+background:radial-gradient(ellipse 80% 50% at 50% 0,#2b0a16 0,transparent 70%),radial-gradient(ellipse 70% 40% at 50% 105%,#2a0710 0,transparent 70%),var(--bg)}
+.mo{width:100%;max-width:460px;position:relative;padding:26px 22px 22px;border:1px solid var(--gold2);outline:1px solid rgba(184,154,94,.25);outline-offset:5px;background:linear-gradient(180deg,rgba(18,8,12,.92),rgba(9,4,6,.96));align-self:flex-start}
+.mo:before,.mo:after{content:'❦';position:absolute;color:var(--gold);font-size:18px;line-height:1;background:var(--bg);padding:0 6px;left:50%}
+.mo:before{top:-11px;transform:translateX(-50%)}
+.mo:after{bottom:-11px;transform:translateX(-50%) rotate(180deg)}
+h1{margin:0;text-align:center;font-weight:400;font-family:'UnifrakturCook','UnifrakturMaguntia','Pirata One','Old English Text MT','Blackadder ITC','Engravers MT',Georgia,serif;font-size:46px;line-height:1.02;color:var(--bone);text-shadow:0 0 24px rgba(125,18,40,.9),0 2px 0 #000}
+h1 small{display:block;font-size:.62em;color:var(--gold);text-shadow:0 0 14px rgba(125,18,40,.7);margin-bottom:2px}
+@media(max-width:360px){h1{font-size:38px}}
+.date{margin:10px 0 0;text-align:center;color:var(--mu);font-size:14px;font-style:italic;letter-spacing:.06em}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold2);font-size:11px;margin:16px 0}
+.rule:before,.rule:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.rule:after{background:linear-gradient(270deg,transparent,var(--gold2))}
+.arch{width:230px;margin:0 auto;padding:26px 0 22px;border:1px solid var(--gold2);border-bottom:0;border-radius:115px 115px 0 0;display:flex;justify-content:center;
+background:radial-gradient(ellipse at 50% 35%,rgba(125,18,40,.45),transparent 65%),linear-gradient(180deg,#1a0a10,#0d0508)}
+.disc{width:150px;height:150px;border-radius:50%;position:relative;
+background:radial-gradient(circle,var(--blood) 0 11%,var(--gold2) 11.5% 13%,#050203 14% 18%,#1a1116 19% 38%,#050203 39% 58%,#1a1116 59% 78%,#050203 79% 100%);
+box-shadow:0 0 0 2px #000,0 0 0 3px var(--gold2),0 0 38px 4px rgba(125,18,40,.55)}
+.disc:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(234,223,205,.12) 25%,transparent 30% 70%,rgba(234,223,205,.12) 75%,transparent 80%)}
+.cover{display:none;width:160px;height:160px;object-fit:cover;background:#000;border:1px solid var(--gold);box-shadow:0 0 0 3px #000,0 0 0 4px var(--gold2),0 0 38px 4px rgba(125,18,40,.55)}
+.arch.has .disc{display:none}.arch.has .cover{display:block}
+.disc.spin{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc.spin{animation:none}}
+.go{display:block;width:100%;border:1px solid var(--gold);background:transparent;color:var(--bone);padding:13px 16px;font:inherit;font-size:15px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.go:hover:not(:disabled){background:var(--wine)}
+.go:disabled{color:var(--mu);border-color:var(--gold2);cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.res{margin-top:20px;text-align:center}
+.res p{margin:8px 0}
+.f{font-style:italic;color:var(--mu);font-size:17px;line-height:1.35}
+.t{font-size:30px;font-weight:600;line-height:1.1;color:var(--bone);text-shadow:0 0 18px rgba(125,18,40,.7);overflow-wrap:anywhere}
+.a{font-size:17px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.pl{display:inline-block;font-size:13px;font-style:italic;color:var(--mu)}
+.sp{display:inline-block;margin-top:12px;border:1px solid var(--gold2);color:var(--gold);text-decoration:none;padding:9px 20px;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.sp:hover{background:var(--wine);color:var(--bone)}
+.player{margin-top:16px}
+.player[hidden]{display:none}
+.player .box{border:1px solid var(--gold2);border-radius:14px;overflow:hidden;background:#0d0508;min-height:80px}
+.player iframe{display:block;border:0;border-radius:12px}
+.pnote{margin:8px 0 0;text-align:center;font-style:italic;font-size:14px;color:var(--gold)}
+.pnote[hidden]{display:none}
+.auto{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:14px;font-style:italic;color:var(--mu);cursor:pointer}
+.auto input{accent-color:var(--blood);width:16px;height:16px;margin:0}
+.sec{margin-top:22px}
+.sec h2{margin:0 0 10px;font-weight:400;font-size:12px;color:var(--gold);letter-spacing:.35em;text-transform:uppercase;text-align:center}
+.hist{margin:0;padding:0;list-style:none;font-size:15px;color:#cdbfb4}
+.hist li{padding:7px 0;border-bottom:1px solid rgba(126,106,64,.3)}
+.hist li:last-child{border-bottom:0}
+.hist em{color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chip{border:1px solid var(--gold2);background:transparent;color:#cdbfb4;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--gold);color:var(--bone)}
+.chip[aria-pressed=true]{background:var(--wine);color:var(--bone);border-color:var(--gold)}
+.hint{font-size:13px;font-style:italic;color:var(--mu);margin:10px 0 0;text-align:center}
+</style></head><body>
+<main class="mo">
+<h1>Pajareo Oracular</h1>
+<p class="date" id="date"></p>
+<div class="rule" aria-hidden="true">✦</div>
+<div class="arch" id="arch"><div class="disc" id="disc" aria-hidden="true"></div><img class="cover" id="cover" alt="" referrerpolicy="no-referrer"></div>
+<button type="button" class="go" id="go">Consultar al oráculo</button>
+<div class="res" id="res" aria-live="polite"></div>
+<div class="player" id="player" hidden>
+ <div class="box"><div id="embed"></div></div>
+ <p class="pnote" id="pnote" hidden>Toca ▶ para escuchar la canción.</p>
+ <label class="auto"><input type="checkbox" id="auto" checked> Que suene la canción al elegir</label>
+</div>
+<div class="rule" aria-hidden="true">✦</div>
+<div class="sec"><h2>Lo ya dicho</h2><ul class="hist" id="hist"></ul></div>
+<div class="rule" aria-hidden="true">✦</div>
+<div class="sec"><h2>Elige un linaje</h2>
+<div class="chips" id="chips"></div>
+<p class="hint" id="hint"></p></div>
+</main>
+<script>
+(function(){
+var PL=[{"n":"Playa, brisa y muchas ganas!","s":"Brisa","p":["Incluso la noche tiene su orilla: hoy el mar te la presta.","La sal y el viento piden que salgas antes del ocaso."],"t":[["una noche","Alleh, Yorghaki","3yO6Ca0Luwc23F94yX9tJJ"],["Mis Días A Tu Suerte","Rels B","0XRJc66Gcvq8F98KE1TXD8"],["Boquilla","Osman Música, Gangsta","5MvgkRO7FMuA9zmJTIg2yn"],["Te Daré","Bad Gyal","1LuWSWqoc2jtCbnOWlQipQ"],["AGUA E' PANELA (cule_nota)","ARIA VEGA","0T5aZy0h2WCk1N9Vgp77Qn"],["No. 1 Pon De Look Good Chart","Capleton","7ftoLKtcomCJdzCSosi0FZ"],["Dumebi","Rema","0SjQBdIddPvKSWxr8vk6QX"],["Tremenda","Branbel","1sQ29kKP7vUhiDARwMtGlg"],["La Esencia","Golden","6cDK8RErfoC2GVgq64JLcE"],["orióN","Boza, ELENA ROSE","5pVJ3IlnpIorU44oXizzG5"],["COSITA LINDA","ELENA ROSE, Justin Quiles","6tNGSjIgbSp3B2LOWumkJ0"],["Ritmo de la Noche","DJ Pablito, La Factoria, Goodfella","7swAaYehkTPUsBZJzNYZ72"],["It's Been Done","Angela McCluskey","5N0hrACgK70wIy6SB4pgMH"],["KINKY","PEDRO SAMPAIO, Kenia Os","5nzJwpQA2DiUfvNeWLp91b"],["Candela - Prod. by Dj Honda","Ya Ice Dilan, JipMusic Global, Dj Honda","586TdVwrbaSdoy6HNAXHB1"]]},{"n":"After LSD, viajando por sonidos del mundo","s":"Viaje","p":["Se abrió un umbral entre dos mundos: cruza con los ojos cerrados.","Hoy el oráculo te manda lejos sin mover un paso."],"t":[["Sunshine - Acoustic Version","Flavia Coelho","2Nu7LrhiXlYZn3acB4bWGq"],["Die polnische Gitarre","M.RUX","3bw9MmPC3YXioBaDX8TLEW"],["Tan Bo Mi","Jaggerlax, kośa records","19ZuGQnSKzJ24CWdLTPdNF"],["Break Away","Thornato","38qUvMP0z6Xn7aPrvpurit"],["Ansia di Attesa","Echettio","6qH6KVQArnS8Wg9InfSV0o"],["Sakoneta - Ditti Remix","Yeahman, Ditti","2z3lnTdtdtAeC9a3wMoJJW"],["Arma Sagrada","Señor Loop","4YOUMtJMIavqHeXXRd6sFF"],["Tropical Bird","JAJA","7fcGjaWbw9y3edqlGlIqTz"],["El Ritmo","JAJA","5nhdD9ZEF69rmjUwiS31LY"],["Sapo Diablo","Lechuga Zafiro","0nRzq21EKm7ylOtSo4RmyO"],["Agua y Puerta","Lechuga Zafiro","62j9GDUJjTaVdnNDSFc4z8"],["Hablando a Tu Corazón","Charly García, Pedro Aznar","3k9dGCm2R2Y70e87aMHYC3"],["Sheer Belly Dancin","Vel","5M3ZNXtNJuaciF53fgPmls"],["Samurai Stepper","LUKA","248XBI9iRT4L6i0BXBTcyD"],["Barú","Chancha Via Circuito","7zFu3Ft7Scsn7JomCwVVDE"],["Ganesha Om ॐ","Sat-Chit","6fkvl60nQbKrKzZumbNcVT"],["Searchin'","Planetary Assault Systems","3mnxANUt6xt3DlxeyyxueX"],["Commuter","Ceephax Acid Crew","587ctTTmgozFfNlVTCXYJ2"],["Patchwork Jazz","Cro-Magnon","62b32TAMVvNNOEjw806SyQ"],["This Is Me","Chris & Cosey","124417oBpm8uAOGwBoPuxB"],["Cascadia","Mitú","48UPSrFBitDDyySoPrPRrI"],["Encauce Destellante","Lechuga Zafiro","6FExroNDS6UsKQ7t7zvvI5"],["Oh No!","Simo Cell","0zg7n2iL8itd2X6IkBlh2C"],["Technobass Freak","Dagga","5U2Zd0WzRVl6eQ9QOMGSZX"],["Esu Enia (con Marcio Pinto)","Nicola Cruz, Marcio Pinto","35wJExjG26Gy3lz2yj6fP1"],["In the Mood for Noune","NTO","3NN172av8KuTZUNwTh0YYm"],["Guava","Tunnelvisions","3F2tjxAH9CpVamPajbYmTx"],["Double Dip","Mor Elian","0otrd6vtReSps5x3LltuSe"],["Soupe Feu","Yeahman","41tcdkVzoSkbtAa1yEwGkJ"],["Tri Fn Trp","Planetary Assault Systems","405vWiS6i3oaUnJh99Fm57"],["Lying Low","Metronomy","33wnKtwSSfYKE6moZNHZ53"],["I Waited For You","Rose Ringed","6OyEbGSnML69TiPCQf4ATK"],["Glue","BICEP","2aJDlirz6v2a4HREki98cP"],["Leh Zaalen","Soapkills","3j2C8e3uP2ZAXAobEmhhRy"],["Take A Seat","Sven Wunder","0ytt98JeH68U3Oe7hmsC7Q"],["Epico","PAAX (Tulum)","3LrDJKnlvKBqseshXCRWuZ"],["Kuroda-Bushi","Ikuta Ryu","0Cy95cRpQiQbCqx60JnsP0"],["Amma Immi","Las Grecas","2bvfhoKSoXpnCmJ9rk9UH0"],["Plonk II","Huerco S.","62WwLHP1bXGNlFcfugn375"],["Submarine","Björk","7hnQ4COiojjyXuoFCAjQGi"],["She's My Lover","Kid Loco","4Cbq2dadtsucKnODoCQ2J5"],["Joanna","Saâda Bonaire","7lVuHnJJpMAlwEUzS8LRiw"],["Quiet 5","Sheila Chandra","6NSvvT4A78y9MaSbfiB1rb"],["Spacelab - 2009 Remaster","Kraftwerk","48Q7pVDuBivnR5rdf6RGYT"],["The Dawn","CHLOE (Thévenin)","6bJZrZqKQvDUVTJvQhpGa9"],["The Wedding","A Strange Wedding","2epHno7CREzzNzw0cyetwt"],["Tzantza","Nicola Cruz","2xixdZ2dxE00bX6A6jV17m"],["Agua Celeste","Jorge Reyes","5MhYgcyj1EvYMnz20JuJLt"],["Nightlite","Bonobo, Bajka","1gI1nC5E3ObyMtejdc8crP"],["Santé","Stromae","3Mcxi78U3lCjt8DMKa6YY4"],["Lush Dolphins","Leila","5ENxue8ouDWNypudE9f20j"],["The Exotics","Leila, Seaming To","4HZPBh3cIlN6elVXDZdkyL"],["Schneeregen","Maeksll","2VUEgkK07QFkVaXCakaszE"],["Marbles & Drains","TM Juke","7ouSy9FDdlSsbXNvqhH76g"]]},{"n":"Detroit para sentir que el mundo es menos feo","s":"Detroit","p":["El mundo está feo y el oráculo lo sabe: que el bajo lo redima.","Desde el acero y la niebla de Detroit llega una señal."],"t":[["Your Only Friend","Phuture","05uAMqcfn3ctWPkFNPzQ3a"],["Vamp","Outlander","2PbbWaQk1ex4pC9Gi1cAXR"],["Cirque de Soul","Kenny Larkin","0Hriy0p7SQCgnzjDFoWkxB"],["Throw","Paperclip People","5x9PIacjaOGqcQkmiQBfKG"],["Voodoo Ray","A Guy Called Gerald","3Zz3TYhGfZT6NFcw6cDObt"],["Strings Of Life","Derrick May","7DXfJX286N3ZBURaq8D9mc"],["Detroit Technobass","Detroit In Effect","2omULd5MOSDMbLQvTx5Ru5"],["Blackwater - 128 full strings vocal mix","Octave One","3etLHAzGr30F9G4bnUpdxw"],["Lust Crazed Muck Men","Malin Genie","61vVgtGLXTkxLbk0eVDCIr"],["Stroke","Lars Huismann","4wzNhQPixN5IY3iRDNTRDp"],["Hymn","Fran LF","2fmTSOUI8TPpxWkinWDZDo"],["Clear","Cybotron","6ktxc1Nf5UV7hBpkGlmhYJ"],["String Free","Phortune","7ohnm6Z5zI7BwUTIA49u4d"],["Whisper Echo","Jürgen Paape","6l6XozoXLzwRCcWnwBz9fc"],["The Melody - Versus Edit Version","Carl Craig, Francesco Tristano, Les Siècles, François-Xavier Roth","02SB9k6u4il86z4kDRV2UC"],["Unstable Condition","John Tejada","39xkKxJDrBkvzMIof2ezKX"],["Sucre","John Tejada, Qzen","7FyYOEZSitqsc0pEQYWL1L"]]},{"n":"Para jugar sudoku con porro en una hamaca","s":"Hamaca","p":["Hoy el tiempo se detiene: déjalo caer despacio.","La hamaca se mece al compás de lo inevitable."],"t":[["CAMINAAANDO","Rawayana, Irepelusa, Comida Para Llevar, Veztalone, Los Hermanos Química","09KDB5l9Teu4Jmi0rcX6hT"],["No Copio","Crudo Means Raw","20ULOJfgc85eBXq83rjKEf"],["Novena","Crudo Means Raw","0F9xEduuLCyUqUEnVxK8rm"],["Todita","Jossman, Slow Mike","4Y4OXbfuGrLkGyeqtou0jc"],["Me Pasa (Piscis)","Bomba Estéreo, Rawayana, ASTROPICAL","4xNlMIBSdUd4py9z0ia2Wi"],["Los Legendarios","Alcolirykoz, Laberinto ELC","1EmRasZFXK7JQKSUThvX8Q"],["Cerca","Jambeau","7t8j1Uhzerbu3wpmGQF5mg"],["Que Está Pasando?","Exotic","2hpiof5ucclGRSeZF0whV4"],["Rotos","Diamante Eléctrico, Rawayana","5Y1KS5xHBjGXKsEaCnufdi"],["Estás Aquí","La Farmakos","2nKdKdiIlVbpk0BsIxPiWh"],["Pa Jode","Leka el Poeta","6UmsXzogXu2MrFutsQexRl"],["Pantone","No Rules Clan, Ignorancia Sofisticada","0DW6Q5KTqkf1Lh2ROqmKWu"],["OHNANA","Kapo","1fTjqf10accJCDYstPwwZ6"],["Mujer Divina","Salsangroove","6TmDCcJAQ6uJZ1GP4AoZlu"],["Baila","Leka el Poeta","1j9WY6vOToD7yvcKDcunSU"],["Mochilera","Reykon, Kapo","0afgBSVo8oCZbzKSTL5xuA"],["PELINEGRA","Kapo","17WSken6b0y5qbwGhUquSk"],["La Vaina Se Prendio","LOUJAY, Squiz Nine, Pash, IGNI","4CUYxsFSOLeVWzPXQsT94n"],["Silencio","Pahua, Ancestral Beats","7jfptBEF8v4tIgKmMRDIzZ"],["Monster Look","Beenie Man","5FsGp184bVsMqgUKpOV9rl"],["Superstylin'","Groove Armada","2yWyFT6bW1Rd9cjVvYi4v8"],["Ojalá","Ryan Castro","3YSkiK0JAaWvZVh0rFa3ja"],["no tiene sentido","Beéle","6dbh2fgGhV5s8rxSOOsEMv"],["PERO TÚ","KAROL G, Quevedo","4QpoPO2Z9xqESwEsfTjaLj"],["Carita Angelikal","Rels B, Kapo","1cMU20gleQO9xYjCeni3DJ"],["UWAIE","Kapo","5QjmUqgpPQgXgg4606DqZF"],["Femina Ganja","Feminine Hi Fi, Sister Carol, Digitaldubs, Laylah Arruda, Shirley Casa Verde, Mis Ivy, Lei Di Dai","6B7OE8O3DQWgzWY2fQMAVD"],["Corazón Adentro (Escorpio)","Bomba Estéreo, Rawayana, ASTROPICAL","3fqUIIFoydptkwGP7ZdNCo"],["Binikini","Rawayana, Danny Ocean","0P0BTqkBQuAlzbwbTEV57m"],["Belcebú","Elane, DAAX, Lia Kali","2TVtmtiEtWdKSWHaAmo0Bu"],["Hiprofenia","Elane","6TiFAvidSioqoHA861kgm3"],["Me & U","Tems","31kxPC3ZB9AYwCLyHaqEVX"],["REINA VALERA","Crudo Means Raw","2wgFR7Vo9aOkr1fCaLPUTl"],["La Plena - W Sound 05","W Sound, Beéle, Ovy On The Drums","6iOndD4OFo7GkaDypWQIou"],["Soñando","Acid Coco","2RZV3XuDmPILKd0tRaRhoP"],["I'd Rather Go Blind","Etta James","1kPBT8S2wJFNAyBMnGVZgL"],["Solcito","Miguel Bueno, Juan Duque","0JY2QXSvlpA8DZwgaAYWlY"],["Electricity","Orchestral Manoeuvres In The Dark","0rbgYthugGm0YW2C0RMxYZ"],["El Amor","Ketekalles","5pK27zjtHYInLXV2uquCRg"],["mi refe","Beéle, Ovy On The Drums","7ricDBUakN3N0YkkKE8Obu"],["Bonde do esculacho","Ciça","7cTN37m9Lhl1p6QAH5d0V6"],["Nene","Mitú","5HgfEZgHx4vmu909XrUGCl"],["Como Tú (Magic Music Box)","León Larregui","05neYxc9nmlxJ7uTOZPlnq"],["Tell Mama","Etta James","6eFgjBTF91pOZTQ8t7xBHv"],["Histérica","Elane","03OXw7va74b5wuI7VSwxKF"],["Axinita","Elane, Sofía Gabanna, Big Mark 186","0eabT0geux14kbQ56pgoAe"],["Fly Chill","Cráneo","2N7IoT0kof97BeaQmgw8Qd"],["Causa y Efecto","Hijos de las Hojas, Ojal De Ajaw","6dYNhN8zOGK2Q67QddT1NN"],["Primer Viaje","Lisérgicos","72d3APyViws530QRrTShFq"],["La Funa","Alcolirykoz","3hs125LehJcsqxtgvzlU9e"],["Viajando Por El Mundo","KAROL G, Manu Chao","4w6Wpq1KWk485krowaqUIV"],["El Mono y la Culebra","Señor Loop","4u3FQwWlZNKzJzuDkJG3TU"],["La Chaguala","Realidad Mental, La Muchacha","7dka9ziaFJYULwyWoOfBrL"],["Gotta Get Mine","Born Jamericans, Mad Lion, Shinehead, Sleepy Wonder","5qu9oYH0QxYG6VuMriLofB"],["More Prophet","Capleton","3SGgYWIW7RetXAcEc2gOVN"],["O Meu Lugar","7AL3M","1Ug1dpFOJcU3lmOAzwFi56"],["Mi Bunky","Hety and Zambo","1zOKx0YNReFgHdRA7V1Z6J"],["Inna Di Canna","Hety and Zambo","4hkB8cT7ahE2IyaKLZTHNE"],["Tonto","J Balvin, Ryan Castro, DJ Snake","7mU1fei7P9h4mpjP2Otdw5"],["Paradis","Cellar Kid","08J3J1YII8N62MjAba8grD"],["Hace Mucho Tiempo","Arcángel","2amAkuq2kUFgo87zQLMorw"],["Ilaló","Chancha Via Circuito, Mateo Kingman","36MwyyD3Bf7RHlq1zqmfMr"],["Jardines","Chancha Via Circuito, Lido Pimienta","55Y0gGl9GkNWcEMSLIQwFE"],["Atmósfera","Jossman","6eOxyJiqVvlL94iF4KRYnV"],["About U","Exotic, QMore","5lkBL92npnetM4iX5Xm5Ap"],["Fada Xmas Akekho (feat. Al Xapo & Optimist Music ZA)","Tyler ICU, Xduppy, Benzoo, Al Xapo, Optimist Music ZA","0dtwZyP1U4oyUcktOPmTjX"],["Gegege","Scotts Maphuma, Blacko SA, Mellow, Sleazy","1aQ5F5kFnCi8vYqYQy23Ja"],["Colombiano Jazz","El Arkeologo, Tito Agudelo","6aM0ekFps7XNb7VYfLEz8h"],["Ojos de Diablo","Zof Ziro, ZetaZeta","3gBcBIHTSd3nab5w53U45C"],["Love Is Free","Smitmeister, Jayson Alanzo","4qetc6GDgmlWtGXCclFiD7"],["Boogie Eyes Groove","DJ'S Under Construction","6MA3pH1WWkUhhIayvvogKf"],["De Todas Maneras","Contento","6oL2aYU7ZkABCsoFblkezA"],["DUMBAI","CA7RIEL & Paco Amoroso","2Fi6RtngvStwsjskvwabVT"],["Dejate Cae","Jossman, Alexis Play","4JGngLD7xutDmfJf44gCJK"],["Porritos & Chill","Buhodermia 夜, Kiño, Iziou, DJ Dmoe","4522KcvYcKSQ8CucOcmvqM"],["Dicotomía","Alcolirykoz","5CPjVsZLPVWRrzmb8A4kgA"],["La Fea","Crudo Means Raw","4SOVrEEf2UHGVf4k09UHUg"],["Awakate","Motherflowers, Mangus","6yQJiYBsXYAjeaBcKmVc8o"],["Fluir Asi","Niche Ls, Granuja, DeeJohend","3ZP3NznNqIPfpirAWgtWxz"],["Chau","No Te Va Gustar, Luciano Supervielle","73YdNW4KS0qxd7HmyCoKa6"],["Los Besos","Nicolai Fella, Delfina Dib","3FYjfWmT1dC3JXrdL67W6Q"],["El Despertar de las Conciencias","Solitario Soldado","11VBatiOYiQJJqBltsTAym"],["Bossa & People","El Kuelgue","2xrVJvIq5C90bv4oO45hsc"],["Jah wind","Tropicaldubs, Ras Bongo","1ktdgKelHFwAZuXi3VdK59"],["Soñando","Aerophon","78eytMVHNAKinb2s7JLGKu"],["Antes de Morir (Scratches Dj Pho)","LosPetitFellas, Denise Gutiérrez, Dj Pho","0pFZH63NICuu6WSE6wHDIC"],["Sálvate Tú","LosPetitFellas","1k1UtbZcgoyNhcrLWgWn0d"],["apague y vámonos - Live Session","ha$lopablito, Nicolás y los Fumadores","1FP834CCJP8IZaiAkGn6v4"],["Bruce y Margaret","Nicolás y los Fumadores","3lxinOrwP09Pvxknw8fg48"],["La Gloria","Nicolás y los Fumadores","34lLpXTv9PMcqkVyTpajJa"],["Lluvia","Çantamarta","5Two4pGTeIxfiaKXz2k5IO"],["Sin Freno","Mitú, Loyal Lobos","24drvQN3WTdQE2wzR37GAb"],["Bájale","Motherflowers, Rap Bang Club","0YlQ6DLtivXctuHkqfrLeN"],["Give Me Your Love","Fun Fun","6ArTFL8pcZKyFg3z5551Vg"],["Khé?","Rauw Alejandro, Romeo Santos","1YYfyJ2yCvGFCxwjsIqEK9"],["Y Qué","Martox, Lena Dardelet","1Dd6CuCiuoTj0eiBnGnx4X"],["A Mí","Rels B","7MmrcXVA7A5zZ2CbDuGHNa"],["Dembow","Danny Ocean","30LBoQSk8gjcN0hWCWtdbF"],["Imagínate","Danny Ocean, Kapo","7ns16ylM6sbxo9ZWIwyE5d"],["capaz (merengueton)","Alleh, Yorghaki","2dd3G3ZqEcG2cNS1tp3oEk"]]},{"n":"Trip hop deli pa con alguien q también le guste como a ti","s":"Trip hop","p":["Algo lento y oscuro para quien sabe escuchar en la penumbra.","Las sombras de hoy tienen banda sonora."],"t":[["Building Steam With A Grain Of Salt","DJ Shadow","4Ms0GKHCtr5Lpg4dKOhO2I"],["Risingson","Massive Attack","6ggJ6MceyHGWtUg1KLp3M1"],["Inertia Creeps","Massive Attack","3N2UhXZI4Gf64Ku3cCjz2g"],["Make It Bun Dem","Skrillex, Damian \"Jr Gong\" Marley","6AbVJjzv7thIvmMCuhZrmK"],["Insomnia","Faithless","3XTefle3zvDkjgS1Fiq14A"],["Rockin Planets","The Egyptian Lover","1keII2IGf0z9LLXPLInvCP"],["Bounce That Bootie","The Egyptian Lover","3EE7wmkG9COPlZSILLDeSe"],["Legend of the Golden Snake - Single Version","Depth Charge","1LYMWLIvXHWehNAUUC32rO"],["Welcome (Back)","Land of the Loops","7gfhJ23GFn4Wa5xrtGhqPq"],["The Fade Out Line","Phoebe Killdeer, The Short Straws","7I1v3hLSDCZK4EdGVokFcj"],["Organ Donor","DJ Shadow","1XNM8FcPNYK0w3Vc7q46TN"],["Thank you","Nujabes, Apani B","6TkPrGpY43wOi1rdMWHKe9"],["Luv (sic)","Nujabes","6SNGzhVrisdq63Ndz58ovT"],["We Be the Crew","The Wiseguys","44ZVjpEvhtAM74LE3ZskAX"],["Hell Is Round The Corner","Tricky, Martina Topley-Bird","2wC0qK8JN6gblb0ZJzE2d9"],["Becoming X","Sneaker Pimps","47aYiXnnWeECtWCFbyJEoX"],["There is danger","Wax Tailor","3CWwYcqvoRA2GmuViRwRgS"],["Brand New You're Retro - Abbey Road Remaster","Tricky, Martina Topley-Bird","21AJFUaY4x072x2tHinx2l"],["Scratch Bass","Lamb","48cov0Yapc0aYd6qVOCtJL"],["Sugar Rhyme","Bonobo","1c1dLL9NGUL3vQ7L2VvEOM"],["Chocolate Elvis","Tosca","2j8H3gIfjeBhB4pfudCBZX"],["Six Days - Remix","DJ Shadow, Mos Def","6ifNuuYjiS5NdMabN4Jvrs"],["Dusk","Noir Dawn","5ehUFGbNiwazcV5gujrUjw"]]},{"n":"Salsa trópico darks","s":"Salsa","p":["El trópico también tiene sus cementerios, y allí se baila.","Hoy el destino se baila con clave y sombra."],"t":[["Panteon de Amor","Orquesta Zodiac","1jK5RDHvBppGmCVJFVjIeO"],["El Entierro","Willie Colón","5m1LVP99isVxF9VTdCWZHP"],["Las Calaveras","The Latin Brothers","5riSMzOBeYYgr7cx1Dpznv"],["Las Tumbas","Ismael Rivera","4qD9JUCyC4IrCOO2hGDVDw"],["La Leyenda","Rubby Haddock / Orquesta Haddock","5MkW4Zj6h9laSPZRLe5bLx"]]},{"n":"Technito para vampirxs trágicxs","s":"Vampirx","p":["La noche es tuya: que el bajo marque el pulso.","Tu lado trágico merece una pista a oscuras."],"t":[["Intercourse","Paradox Obscur","4Olcl7J0iRaBiFKDBcN2Jk"],["Waste Your Time","S. Product","564jgiGutckyhP7Fp3Hbdo"],["ADIX","Navex","7kO89jeZwLgsgohlUw3899"],["Once Again","Roaming Data","1iX2ZuvlPu7tnkea3xV7h8"],["Rückwärts vorwärts","Schwefelgelb","7zrxBvzcxNNvTGk62uleDR"],["Mononomsensory","David Vunk","4zgTQyrVBEdW1Va5vUNRxG"],["Acid Destruction","David Vunk","2JRifDDzMDXXXuYmH9swtc"],["Shadow Police","David Vunk","0q6Q0meRMM6T0xdSKTYt4A"],["Terror-Ist","Petra Flurr, Modernista","6hdnh3ot9SG35bwoTeuD3r"],["I Wanna Go Bang","Bjarki","2E0t7djrv8zrshK7hHjs9R"],["Plastic Velvet","Survey","2X9bZmCnYHB36a0xuBBR9S"],["alleswirdgut - Underworld Remix","Brutalismus 3000, Underworld","10YwDxJAwjbsaMWA00uiKk"],["Moaner","Underworld","42MDEG1z2DNSAtx8y0jZ6u"],["Racer Car - TGV Join In The Race Remix","FPU, Tgv","4D2sTqzvii4WGD0SQcNise"],["Welcome to the D.D.R","Millimetric","3NzmAFSZNjztgd4WAqrxCx"],["Black Thoughts","Seelenkodex","5tHxKnwu90BqvIfTplWmhS"],["Dancing in the Dust","David Meiser","46s1jHIt2UWZDJr7dDnrom"],["Suspicion","Cignol","08kuNkMgmto1dMgYLVqaiT"],["DOPAMINE","Bulent Cakmak","35KIM0HnpjyxEYdC4Mwqhl"],["L Foot R Foot","Klaps","00IhcDKrvVHyVZK9tECsMb"],["Confusion - Pump Panel Reconstruction Mix","New Order","6Ap85jPfZq0DIgglSKPf55"],["Synchronize Your Love","Balthazar, JackRock","30zuTmjdAFAeZJkYAbdLSy"],["Domine","Charlotte de Witte","3bjH2EHKfv2QWql79N9BqQ"],["Law (Earthlings On Fire) - 2021 Remaster","David Bowie","2kYUxd0sBzOsXCCgPO6pTD"],["Lynx","Planetary Assault Systems","0kwS7e4ozqPhbhj5iZlCU2"],["PUMPUM.REMIXXX","Gloory Hole, Lasser Drakar","4J8gRk0kG7Sn2ODu9e0N3L"],["Soul On Soul - Elektrochemie LK Remix","System F, Marc Almond, Elektrochemie LK","52fy7cxDl7Kr5M0BJb8OzD"],["Rain On The Bar","Comfort Cure","1Mao7MNATFDT7huFx0nSsT"],["Pogo","Potochkine","3YK5guo02AkmGcyQ4XZ24g"],["Desatado","Pelada","0EbB0WQ68tK6vTShgqSzns"],["Parola - Rework","Donato Dozzy, Anna Caragnano","0GQZojX9G6n6YADImDzYW4"],["Electric Vampire","L.F.T.","6bhuhBoR1EYbJwVWXJf9PL"]]},{"n":"Relaxing porro o pa hacer el amorcito","s":"Amorcito","p":["El oráculo huele a terciopelo: baja las luces.","Hoy el universo susurra cosas lentas."],"t":[["She's So","Röyksopp","1MqAoDt74BtK4YkyouRxVf"],["Relaxin' with Cherry","Kid Loco","5FTuDaL99O0W1cc8Rf3Dij"],["You Don't Have a Clue","Röyksopp","3N7BqwqgJtCJqPXzyd3Fh0"],["Life in the Rain","Quantic","5dxLL30ailIA8qMGMgsAxE"]]},{"n":"Algún diaaaa en...","s":"Algún día","p":["Pasado, futuro y discoteca se alinearon bajo la misma luna.","Un lugar que aún no existe te espera en la pista."],"t":[["Infecto","Estados Alterados","7bdNhCBdzfiRTGVZxQNgLk"],["Disparame","Pornomotora","5I4Mva8DFPJU48eZ1pOg1g"],["Descocada","Ultrasonicas","5EwmXZJSfe0g7PyRn9ihXs"],["A quién le importa","Alaska Y Dinarama","7Eb5AYiiGWItBNddlmxvnh"],["Vuela, Vuela (Voyage, Voyage)","Magneto","7eixQByCJopX0OnvowhKQ3"],["Doble personalidad","Flash Cero","0IbVusnZZlVdWurEXh96GB"],["Mi novio es un zombi","Alaska Y Dinarama","5J12YO8YRSnfwvKOIFp31S"],["Bailando","Alaska Y Los Pegamoides","0OteyYh6inrfcil1XGwC3r"],["Me Estoy Volviendo Loco","Azul Y Negro","6M5CyesxNhZ9p1WWCwoc5a"],["Muérdeme - 2016 Remastered Version","Los Romeos","0U9FU7G0LBVOMUqMRocBGi"],["Crisis","Alaska Y Dinarama","6v2ionjQnMrWhY0OsumrcI"],["Hawai 5-0","Loquillo","2gvtRcyO2Oa8d1pwKC9RDY"],["Behind the Wheel - Remix","Depeche Mode","1rt9klDP53lh2xW2un5w2Y"],["Let's Dance - 2018 Remaster","David Bowie","3ix6K4wZY29bCujrSznwFZ"],["Polaris","deadmau5","3AWrVzI6ERJMTxCQfPAYEY"],["Tell Me Why - Original Mix","Supermode, Axwell, Steve Angello","0zxUWZsgb9HX4WGYvUGkYF"],["Berlin","Betty Troupe","2KsDMTjd2pmyqZWzYouZpV"],["Sleep Deprivation","Simian Mobile Disco","1GbuJCuu2EDtRRtLsnnq4o"],["Shifter (feat. MC Chickaboo)","Timo Maas, MC Chickaboo","75ezKaQXcv7RVhrCpuRMSD"],["Autosuficiencia","Paralisis Permanente","5p4QGTJiTFStnddffBS4bK"],["La Chica de Plexiglás","Aviador Dro","0QW3JpmuuxFg49OjKk4P4D"],["Nuclear Sí","Aviador Dro","5Z9DYm7d5KdU04FqmgqnVl"],["The Blue Line","Yan Wagner","07boBrDQf9EN53FTEPLadz"],["Face to Face","Years Of Denial","2NxQATnBJP7zfkWpQsbcvN"],["Bell Tolls","S. Product","1rtcyBScDO1YUwWOTWaDCq"],["They Told You Wrong","Comfort Cure","3ow1Ak9Aw72Iwar0a862bV"],["1000 Dreams","Miss Kittin, The Hacker","1VNIzINc1CYjB6y6tI774j"],["Brexit - Franz Scala Italian Dance Version","Yan Wagner, Franz Scala","5IfkOetPWX0nSrEJqKpalN"],["Jeans & Boots","David Shaw and The Beat","1nlKQBI4QIePshQqCTBHI0"],["I Wanna Be a Hippy - Edit","Technohead","6PXWJWEL0SFKZPBiuWuqy7"],["La Ley del Pobre","Depresión Sonora","7x14AaXr4xkTGqoIpGWadT"],["Serenata Vampira","Píldora Letal","50IO4x6sE5ssGEOzzrgxhs"],["Rave Dave","Theus Mago","6IYfyvu6GZYvR4QE2tL3Ax"],["Enamorado de la moda juvenil","Radio Futura","6dC0U0ZJrmSw05sdnjDpGJ"],["Quiero ser santa - Quiero ser spam remix","Alaska Y Dinarama","0Eg7Yci4VSPlIoBtptIKIz"],["Maquillaje","Mecano","5ns7In0bSVjFwcaFDPx8xh"],["Starman - 2012 Remaster","David Bowie","0pQskrTITgmCMyr85tb9qq"],["You Spin Me Round - Like A Record","Dead Or Alive","2GzTkQFS4NZq4KPRW1icR5"],["Problèmes d'Amour - Original","Alexander Robotnick","4xeQXFdKrNPQcGyze66bIx"],["Blind - Frankie Knuckles Remix","Hercules & Love Affair","2P6QV6D4E3TxcYoYYz8ANJ"],["Tsvety","Super Besse","7ojEXzIyGf2rx2VRsCLV5d"],["Luna de Miel en la Mano","Virus","1qWLCuCnNcQVVzJm4pu7Zv"],["Notice Me - Notice the House Mix","Sandee","61WiXm5hvJmMptsWHld6jS"],["I'm Afraid Of Americans - 2021 Remaster","David Bowie","3Bm9MECTjX8FLs93ux8Fh8"],["Computer Love - 2009 Remaster","Kraftwerk","5BXBi5pLeJhblMVH2ltjpl"],["Techno Pop - 2009 Remaster","Kraftwerk","55rXjXKe82LRqRJKqipjip"],["Magic Fly","Space","3VkPfiwwaYme0mbNEciJXN"],["Liebe Auf Den Ersten Blick","DAF","75GlQOKJTlTmvus0IptMhr"],["The Beach - Bonus Track","Miss Kittin, The Hacker","0FCUZdyI2UvVscNAnKHopR"],["The Telephone Call - 2009 Remaster","Kraftwerk","3ZpiyjefPA3Vyq1AuYO4ib"],["Computerwelt 2 - 2009 Remaster","Kraftwerk","25ioUk0p9uIOLg9p1gbXs5"],["The Devil In Us","Black Devil Disco Club","0CswNJ5A1fiaihUW7sauqd"],["Walking in the Sunshine","Miss Kittin, The Hacker","5ARLOPZzpeGLtcNLS3nEvm"],["Horror en el trópico","Píldora Letal","2LwxnIOMKa0ZwGXrVu0n6U"],["Mi Droga","Putilatex","5xoQaIZzyw3VulIzFISJHn"],["Endogamia Vallekana","Estanko Martín","6WCUbaKvmv6jNz8FjxpMc0"],["Vamos","Calaverx","7psdZO35jc564iaiHg1WLA"],["Siempre Chándal","Robert Cosmic","4Qx0PI8bdHqo9UKWVXsanN"],["Matra Murena - Radio Edit","Psycho Weazel, Local Suicide","5hiTr0zPGo7KSsQ4WoJb8N"],["Fracaso en el amor","Calaverx","1V25jtJ4ux2R5QlXjYs5yR"],["The Freaks","DJ Deeon","7wlwL5jo7WZhbCPHdnc4cP"],["help_urself - breakcore","Ezekiel","3mfO4NyNl1sW4WabTejw4y"],["Black Static","akiaura, LONOWN, STM","5pKr2RCYmOuvZ8jTXqTkSy"],["Paradox","Sextile","3Tgm726J6udXyHKpb0crS5"],["What's up at the Brotherfront","Mr. X & Mr. Y","4syVrYZnpuO92FeM5TQKMr"],["New World Order","Mr. X & Mr. Y","1dHltTH9FLSyoucwSaehBO"],["Sunglasses at Night - Popof Remix 2","Tiga, Zyntherius, Popof","4bgcERGDpaO18XmMWbj1RQ"],["Nackig - Radio Version","Düse","0GNrTkI29IWUftwVGTLEBU"],["Katanga Slide","Two Cold","5lB7WOPN4oYsXQMNbIns1A"],["Dig In 97","Breezy S","0h0nsjrQ615l9cnQZl9w8q"],["Game And Performance","Deux","5TjUUCZOzVhjXNSK4iQUYv"],["Sin Disfraz (Mariano Mellino Remix)","Mariano Mellino, Virus","3oKziXaTWnggt8QoxLmKYQ"],["Dafne","Theus Mago, Curses","6X5D4PowFB3IkPlp6NSkga"],["Sarri, Sarri","Fermin Muguruza, Kortatu","6osEwMzCKjRFMygSdIuu0b"],["NY Excuse","Soulwax","5nMaCWssqWOTZeBSCUOKk5"],["Look Like A Man","Decius, Lias Saoudi","7rQq06VOCezKyfA2pV2HUr"],["E Talking","Soulwax","0PyY0xuVcLt2qaEe5hrtRi"],["Poison Lips - Extended","Vitalic","4QG3nopWnnPeCcqE6T7gGH"],["Supernature","Cerrone","00RHrZB3i6B6PwX30ouZBK"],["Walk The Night - 12\" Version","Skatt Bros","3qJwTiBUZ0IC250fu6gLhm"],["At Night - Shakedown's Galactic Boogie","Shakedown","3toUxHsOBVoXKWQ3QZBhN5"],["Crimewave","Crystal Castles","0sQkaT8KRwCYRB4JgJKkxT"],["Missy Queen´s Gonna Die","Toktok & Soffy O","2yQQuMYvb0ikYtyEn5UxEf"],["Kickin' Hard","Klubbheads","7h7XVRWoZpRXz7YCEA1rem"],["On the Beach","DMX Krew","74XTnXmhiAnFU2uJvgwaem"],["Funki","Kreed.","3Aar9q1teAVRj37aXgOKv5"],["Porque Te Vas","Depresión Post-Mortem","3Yoo8lmsFl2nzL9Rg0nYrb"],["Euforia","Ces Cadaveres","61ZTUdSX8vINc04rwq4EWg"],["Nosotros Los Pobres","Theus Mago, Mijo","7M5E12OX4l9AvABXNlBDHi"],["Something Wrong - Fabrizio Mammarella Remix","Front De Cadeaux, Fabrizio Mammarella","0neBzBCmGQOJmFeSBKHj53"],["Kebab Träume","DAF","3fKfnpNjeAj0pwARWIbt7K"],["Antmusic","Adam & The Ants","1FX9TDiixxhRoYVxevAYiV"],["Baby Shame","Little Willie Littlefield, Rhythm","2h1kCoqYLYSNzBse7iBcfd"],["No Me Dejan Salir","Charly García","6P6rudfmKr7FyArdyEs0Mk"],["Perlas ensangrentadas","Alaska Y Dinarama","4slcZgX5xRLu69WPYBKkPx"],["Swimming Pool","Marie Madeleine","0S6wuQshtqm02qc2dSztPh"],["Digital","Joy Division","70mhhyvvy8q86cr2qIAmWj"],["Now We Can't Be Friends - Stephen and Gillian The Other Two from New Order Extended Remix","Bloc Party, New Order","6Kztn0wQkut1bnvxzzPZgB"],["Ich muss gar nix","Grossstadtgeflüster","5vzFnlJE4MSKmV24u2F89j"],["Todo lo que digáis que somos","Ilegales","1F0qZUpzACuitOSTM2wPuv"],["Calor de la Noche - Original Mix","TKUZ","7GLfdXb7nDRNYSI4L7bBSX"],["The Look - MGMT Remix","Metronomy, MGMT","7fH8L6c4bcZYaj5gMUpd3j"],["Tainted","Ghostbusterz","0QBiFIgFSRWbH2o6LTXQS0"]]}];
+var go=document.getElementById('go'),disc=document.getElementById('disc'),res=document.getElementById('res'),hist=document.getElementById('hist'),chips=document.getElementById('chips'),hint=document.getElementById('hint');
+var arch=document.getElementById('arch'),cover=document.getElementById('cover');
+var player=document.getElementById('player'),embedEl=document.getElementById('embed'),pnote=document.getElementById('pnote'),autoEl=document.getElementById('auto');
+var G=['Las velas se apagaron para que escuches esto.','Lo que buscas está en el segundo estribillo.','La luna ya eligió: tú solo escucha.','Esta canción te esperaba desde antes del anochecer.','Una señal con forma de canción cruzó el umbral.','El destino pide play.','Alguien, en algún lugar, también está escuchando esto.','Lo que no se dice, se canta.'];
+var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var revealed=false,busy=false,filter=-1,cur=null,cache={},timer=null;
+var recent=[],past=[];
+try{recent=JSON.parse(localStorage.getItem('orc_recent')||'[]');past=JSON.parse(localStorage.getItem('orc_past')||'[]');}catch(e){recent=[];past=[];}
+if(!Array.isArray(recent))recent=[];if(!Array.isArray(past))past=[];
+function save(){try{localStorage.setItem('orc_recent',JSON.stringify(recent));localStorage.setItem('orc_past',JSON.stringify(past));}catch(e){}}
+function rf(){if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}return Math.random();}
+function ri(n){return Math.floor(rf()*n);}
+function roman(n){var r=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s='';r.forEach(function(p){while(n>=p[0]){s+=p[1];n-=p[0];}});return s;}
+function moon(d){
+ var age=(((d.getTime()-Date.UTC(2000,0,6,18,14))/86400000)%29.530588+29.530588)%29.530588;
+ var N=['luna nueva','luna creciente','cuarto creciente','gibosa creciente','luna llena','gibosa menguante','cuarto menguante','luna menguante'];
+ return N[Math.floor((age/29.530588)*8+0.5)%8];
+}
+function pick(){
+ var idx=[];
+ PL.forEach(function(p,i){if(filter<0||filter===i)idx.push(i);});
+ var tot=0,w=idx.map(function(i){var x=Math.sqrt(PL[i].t.length);tot+=x;return x;});
+ var r=rf()*tot,pi=idx[idx.length-1],acc=0;
+ for(var j=0;j<idx.length;j++){acc+=w[j];if(r<acc){pi=idx[j];break;}}
+ var p=PL[pi];
+ var c=p.t.filter(function(s){return recent.indexOf(s[2])<0;});
+ if(!c.length){var ids=p.t.map(function(s){return s[2];});recent=recent.filter(function(x){return ids.indexOf(x)<0;});c=p.t.slice();}
+ var s=c[ri(c.length)];
+ recent.push(s[2]);if(recent.length>150)recent.shift();
+ var f=rf()<0.5?p.p[ri(p.p.length)]:G[ri(G.length)];
+ return {p:p,s:s,f:f};
+}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function setCover(url,title){cover.alt='Portada de '+title;cover.src=url;}
+function loadCover(id,title){
+ arch.classList.remove('has');
+ if(cache[id]){setCover(cache[id],title);return;}
+ if(typeof fetch!=='function')return;
+ fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/'+id))
+  .then(function(r){return r.ok?r.json():Promise.reject();})
+  .then(function(j){if(j&&j.thumbnail_url){cache[id]=j.thumbnail_url;if(cur&&cur.s[2]===id){setCover(j.thumbnail_url,title);}}})
+  .catch(function(){});
+}
+cover.addEventListener('load',function(){arch.classList.add('has');});
+cover.addEventListener('error',function(){arch.classList.remove('has');});
+
+/* ---------- Reproductor de Spotify: carga, da play una vez y no interviene más ---------- */
+var IFA=null,ctrl=null,mounting=false;
+var cur_id=null,pendingPlay=false,playing=false;
+var noteTimer=null,readyTimer=null,loadTimer=null;
+try{if(localStorage.getItem('orc_auto')==='0')autoEl.checked=false;}catch(e){}
+autoEl.addEventListener('change',function(){try{localStorage.setItem('orc_auto',autoEl.checked?'1':'0');}catch(e){}if(!autoEl.checked){pendingPlay=false;}});
+window.onSpotifyIframeApiReady=function(api){IFA=api;if(cur_id)mount();};
+(function(){var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;s.onerror=function(){};document.body.appendChild(s);})();
+function doPlay(){
+ if(!pendingPlay||!ctrl)return;
+ pendingPlay=false;clearTimeout(readyTimer);
+ playing=false;
+ try{ctrl.play();}catch(e){}
+ clearTimeout(noteTimer);
+ var id=cur_id;
+ noteTimer=setTimeout(function(){if(cur_id===id&&!playing)pnote.hidden=false;},3500);
+}
+function onReady(){doPlay();}
+function onUpdate(e){
+ var d=e&&e.data;if(!d)return;
+ if(d.isPaused===false&&!d.isBuffering){playing=true;pnote.hidden=true;}
+}
+function mount(){
+ if(!IFA||!cur_id||ctrl||mounting)return;
+ mounting=true;
+ IFA.createController(embedEl,{uri:'spotify:track:'+cur_id,width:'100%',height:80},function(c){
+  ctrl=c;mounting=false;
+  try{c.addListener('ready',onReady);}catch(e){}
+  try{c.addListener('playback_update',onUpdate);}catch(e){}
+  armReadyFallback();
+ });
+}
+function armReadyFallback(){clearTimeout(readyTimer);readyTimer=setTimeout(doPlay,1500);}
+function playSong(song){
+ player.hidden=false;pnote.hidden=true;
+ clearTimeout(loadTimer);
+ loadTimer=setTimeout(function(){
+  var id=song[2];
+  playing=false;
+  pendingPlay=!!autoEl.checked;
+  if(!IFA){cur_id=id;return;}
+  if(!ctrl){cur_id=id;mount();return;}
+  if(id!==cur_id){
+   cur_id=id;
+   try{ctrl.loadUri('spotify:track:'+id);}catch(e){}
+  }
+  if(pendingPlay)armReadyFallback();
+ },350);
+}
+
+function render(){
+ res.textContent='';hist.textContent='';
+ if(revealed&&cur){
+  res.appendChild(el('p','f','“'+cur.f+'”'));
+  res.appendChild(el('p','t',cur.s[0]));
+  res.appendChild(el('p','a',cur.s[1]));
+  res.appendChild(el('span','pl','— '+cur.p.n));
+  res.appendChild(el('br'));
+  var a=el('a','sp','Escuchar en Spotify');a.href='https://open.spotify.com/track/'+cur.s[2];a.target='_blank';a.rel='noopener noreferrer';res.appendChild(a);
+  disc.classList.add('spin');go.textContent=busy?'El oráculo escucha…':'Consultar de nuevo';go.disabled=busy;
+ }else{
+  arch.classList.remove('has');disc.classList.remove('spin');
+  go.textContent=busy?'El oráculo escucha…':'Consultar al oráculo';go.disabled=busy;
+ }
+ var shown=(revealed?past.slice(1,4):past.slice(0,3));
+ if(!shown.length){hist.appendChild(el('li','','Aún no hay nada escrito.'));}
+ shown.forEach(function(z,i){var li=el('li');li.appendChild(el('em','',roman(i+1)));li.appendChild(document.createTextNode(z[0]+' · '+z[1]));hist.appendChild(li);});
+ var tot=0;PL.forEach(function(p){tot+=p.t.length;});
+ hint.textContent=filter<0?PL.length+' linajes mezclados · '+tot+' canciones':PL[filter].t.length+' canciones en este linaje';
+}
+function consult(){
+ if(busy)return;
+ busy=true;disc.classList.add('spin');go.textContent='El oráculo escucha…';go.disabled=true;
+ clearTimeout(timer);
+ timer=setTimeout(function(){
+  cur=pick();revealed=true;busy=false;
+  past.unshift([cur.s[0],cur.s[1]]);if(past.length>4)past.length=4;
+  save();render();loadCover(cur.s[2],cur.s[0]);playSong(cur.s);
+ },650);
+}
+function mk(label,i){
+ var b=el('button','chip',label);b.type='button';b.setAttribute('aria-pressed',String(filter===i));
+ b.addEventListener('click',function(){filter=i;drawChips();consult();});return b;
+}
+function drawChips(){
+ chips.textContent='';chips.appendChild(mk('Todas',-1));
+ PL.forEach(function(p,i){chips.appendChild(mk(p.s,i));});
+}
+go.addEventListener('click',consult);
+var now=new Date();
+document.getElementById('date').textContent=roman(now.getDate())+' de '+M[now.getMonth()]+', '+roman(now.getFullYear())+' · '+moon(now);
+drawChips();render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script></body></html>
